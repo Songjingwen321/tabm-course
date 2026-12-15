@@ -1,0 +1,8 @@
+# 运行时依赖，与 pyproject.toml 保持一致。
+# 开发工具（ruff、pytest）见 pyproject.toml 的 [project.optional-dependencies].dev。
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+torch>=2.7,<3
+tabm==0.0.3
+matplotlib>=3.8,<4
+threadpoolctl>=3,<4

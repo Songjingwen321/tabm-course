@@ -1,0 +1,25 @@
+# 固定实验配置。所有正式运行共享此文件，summary 会校验三个阶段的配置完全一致。
+split_seed = 42
+seeds = [1, 2, 3]
+k_values = [4, 8, 16]
+main_k = 16
+
+# 神经网络结构：MLP 与 TabM 同宽、同深度。
+width = 128
+blocks = 2
+dropout = 0.1
+
+# 优化与训练预算。
+batch_size = 256
+epochs = 60
+patience = 10
+lr = 0.002
+weight_decay = 0.0003
+grad_clip = 1.0
+
+# 对照模型与运行环境。
+gbdt_iterations = 250
+threads = 8
+
+# 特征预处理。论文使用分位数归一化，这里用 sklearn 的等价实现。
+x_transform = "quantile"

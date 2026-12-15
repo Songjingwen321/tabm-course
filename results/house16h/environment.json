@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:15:26) [Clang 20.1.8 ]",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "cpu": "arm",
+  "cuda_available": false,
+  "mps_available": true,
+  "versions": {
+    "tabm-course": "0.1.0",
+    "tabm": "0.0.3",
+    "torch": "2.15.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "git_commit": null,
+  "git_dirty": null
+}

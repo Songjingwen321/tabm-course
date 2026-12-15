@@ -1,0 +1,7 @@
+2026-12-04 17:04:04,643 INFO smoke model=mlp k=1 seed=1
+2026-12-04 17:04:21,502 INFO epoch=1 train_mse=0.660233 val_rmse_scaled=0.601723
+2026-12-04 17:04:21,543 INFO epoch=2 train_mse=0.364525 val_rmse_scaled=0.556105
+2026-12-04 17:04:21,558 INFO smoke model=gbdt k=1 seed=1
+2026-12-04 17:04:24,159 INFO smoke model=tabm k=4 seed=1
+2026-12-04 17:04:24,326 INFO epoch=1 train_mse=0.690827 val_rmse_scaled=0.640920
+2026-12-04 17:04:24,406 INFO epoch=2 train_mse=0.397972 val_rmse_scaled=0.566310
