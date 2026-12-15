@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-12-04T09:02:52.493448+00:00",
+  "data": {
+    "name": "diabetes",
+    "source": "sklearn.datasets.load_diabetes(scaled=False)",
+    "license": "https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset",
+    "rows": 442,
+    "features": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_unit": "disease progression score",
+    "split_rule": "64/16/20 random permutation without replacement",
+    "split_seed": 42,
+    "sizes": {
+      "train": 282,
+      "val": 71,
+      "test": 89
+    },
+    "data_sha256": "bde9c3231cb9b2ef174cc9fd590ec9501b0c4326d169381b0e8ccc1df897776c",
+    "split_sha256": "ae003e536ac22f78b7fc150fa3b995748f33552f79f19cf17fa0f4d9f7abb4f1"
+  },
+  "config": {
+    "split_seed": 42,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "k_values": [
+      4,
+      8,
+      16
+    ],
+    "main_k": 16,
+    "width": 32,
+    "blocks": 2,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "epochs": 2,
+    "patience": 2,
+    "lr": 0.002,
+    "weight_decay": 0.0003,
+    "grad_clip": 1.0,
+    "gbdt_iterations": 10,
+    "threads": 8,
+    "x_transform": "quantile"
+  },
+  "environment": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "cuda_available": false,
+    "mps_available": false,
+    "versions": {
+      "tabm-course": "0.1.0",
+      "tabm": "0.0.3",
+      "torch": "2.13.0",
+      "scikit-learn": "1.7.2",
+      "numpy": "2.3.5",
+      "matplotlib": "3.10.7"
+    },
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "device": "cpu"
+}

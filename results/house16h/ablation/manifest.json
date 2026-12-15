@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-12-15T12:55:05.289803+00:00",
+  "data": {
+    "name": "house16h",
+    "source": "OpenML house_16H (data_id=574), target=price",
+    "license": "Public",
+    "rows": 22784,
+    "features": [
+      "P1",
+      "P5p1",
+      "P6p2",
+      "P11p4",
+      "P14p9",
+      "P15p1",
+      "P15p3",
+      "P16p2",
+      "P18p2",
+      "P27p4",
+      "H2p2",
+      "H8p2",
+      "H10p1",
+      "H13p1",
+      "H18pA",
+      "H40p4"
+    ],
+    "target_unit": "price (original scale)",
+    "split_rule": "64/16/20 random permutation without replacement",
+    "split_seed": 42,
+    "sizes": {
+      "train": 14581,
+      "val": 3646,
+      "test": 4557
+    },
+    "data_sha256": "26c2c79037ed8d27f34ba1c1532afc5f03dc6e5240441fead63103adfeb30b26",
+    "split_sha256": "13955fbd8e61183e965b63794e68a584a1be2fb6023f0aef6f7e823d2cf636a5"
+  },
+  "config": {
+    "split_seed": 42,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "k_values": [
+      4,
+      8,
+      16
+    ],
+    "main_k": 16,
+    "width": 128,
+    "blocks": 2,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "epochs": 60,
+    "patience": 10,
+    "lr": 0.002,
+    "weight_decay": 0.0003,
+    "grad_clip": 1.0,
+    "gbdt_iterations": 250,
+    "threads": 8,
+    "x_transform": "quantile"
+  },
+  "environment": {
+    "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:15:26) [Clang 20.1.8 ]",
+    "platform": "macOS-26.4-arm64-arm-64bit",
+    "cpu": "arm",
+    "cuda_available": false,
+    "mps_available": true,
+    "versions": {
+      "tabm-course": "0.1.0",
+      "tabm": "0.0.3",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "device": "cpu"
+}

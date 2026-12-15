@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +26,17 @@ from tabm_course.summary import summarize
 LOG = logging.getLogger(__name__)
 
 
+def _version(name: str) -> str:
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return "not installed"
+
+
 def environment() -> dict[str, Any]:
-    """记录解释器、设备与依赖版本。"""
+    """记录解释器、设备、依赖版本和 Git 状态。"""
     versions = {
-        name: importlib.metadata.version(name)
+        name: _version(name)
         for name in (
             "tabm-course",
             "tabm",
@@ -39,12 +47,13 @@ def environment() -> dict[str, Any]:
         )
     }
     git = shutil.which("git")
-    commands = (["rev-parse", "HEAD"], ["status", "--porcelain"])
     revision = ["", ""]
     if git:
         revision = [
-            subprocess.run([git, *args], capture_output=True, text=True).stdout.strip()
-            for args in commands
+            subprocess.run(
+                [git, *args], capture_output=True, text=True, check=False
+            ).stdout.strip()
+            for args in (["rev-parse", "HEAD"], ["status", "--porcelain"])
         ]
     return {
         "python": sys.version,
@@ -66,6 +75,7 @@ def _json(path: Path, value: Any) -> None:
 
 
 def _matrix(stage: str, cfg: dict[str, Any]) -> list[tuple[str, int, int]]:
+    """返回阶段对应的 (模型, k, 种子) 运行矩阵。"""
     if stage == "offline":
         return [("tabm", 4, 1)]
     if stage == "smoke":
@@ -92,6 +102,7 @@ def _save_run(
     cfg: dict[str, Any],
     device: str,
 ) -> None:
+    """保存单次运行的预测、指标、训练轨迹和资源记录。"""
     folder.mkdir()
     LOG.info("%s model=%s k=%d seed=%d", stage, model, k, seed)
     with threadpool_limits(limits=cfg["threads"]):
@@ -142,8 +153,9 @@ def _run(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable. Use --device cpu.")
     torch.set_num_threads(cfg["threads"])
+
     data = load_data(
-        "diabetes" if stage == "offline" else "california",
+        "diabetes" if stage == "offline" else args.dataset,
         args.cache,
         cfg["split_seed"],
     )
@@ -152,6 +164,7 @@ def _run(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
         args.output.mkdir(parents=True, exist_ok=True)
         _json(args.output / "data-card.json", data.card)
         return
+
     folder = args.output / stage
     if folder.exists():
         raise FileExistsError(
@@ -161,6 +174,7 @@ def _run(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
     _json(
         folder / "manifest.json",
         {
+            "created_at": datetime.now(UTC).isoformat(),
             "data": data.card,
             "config": cfg,
             "environment": environment(),
@@ -203,12 +217,16 @@ def main() -> None:
             "summary",
         ],
     )
-    parser.add_argument("--config", type=Path, default=Path("configs/default.toml"))
+    parser.add_argument(
+        "--dataset", choices=["california", "house16h"], default="california"
+    )
+    parser.add_argument("--config", type=Path, default=Path("configs/california.toml"))
     parser.add_argument("--output", type=Path, default=Path("runs"))
     parser.add_argument("--cache", type=Path, default=Path("data/cache"))
     parser.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
     if args.stage == "check":
         print(json.dumps(environment(), ensure_ascii=False, indent=2))
         return

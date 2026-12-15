@@ -1,0 +1,26 @@
+{
+  "name": "california",
+  "source": "StatLib houses.zip (cadata.txt), sklearn feature layout",
+  "license": "https://lib.stat.cmu.edu/datasets/",
+  "rows": 20640,
+  "features": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "target_unit": "100,000 USD",
+  "split_rule": "64/16/20 random permutation without replacement",
+  "split_seed": 42,
+  "sizes": {
+    "train": 13209,
+    "val": 3303,
+    "test": 4128
+  },
+  "data_sha256": "20fc41650627d6b2db3911b6e495d9c93e3a9e90b622dfaff03650313794ac41",
+  "split_sha256": "96f3193a409dcdb41e79bd593b0f5c6ab277c83ee904e768d3a65289fd1c2191"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "house16h",
+  "source": "OpenML house_16H (data_id=574), target=price",
+  "license": "Public",
+  "rows": 22784,
+  "features": [
+    "P1",
+    "P5p1",
+    "P6p2",
+    "P11p4",
+    "P14p9",
+    "P15p1",
+    "P15p3",
+    "P16p2",
+    "P18p2",
+    "P27p4",
+    "H2p2",
+    "H8p2",
+    "H10p1",
+    "H13p1",
+    "H18pA",
+    "H40p4"
+  ],
+  "target_unit": "price (original scale)",
+  "split_rule": "64/16/20 random permutation without replacement",
+  "split_seed": 42,
+  "sizes": {
+    "train": 14581,
+    "val": 3646,
+    "test": 4557
+  },
+  "data_sha256": "26c2c79037ed8d27f34ba1c1532afc5f03dc6e5240441fead63103adfeb30b26",
+  "split_sha256": "13955fbd8e61183e965b63794e68a584a1be2fb6023f0aef6f7e823d2cf636a5"
+}

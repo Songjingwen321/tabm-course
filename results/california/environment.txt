@@ -1,0 +1,19 @@
+Python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+Windows-11-10.0.26300-SP0
+CPU: Intel64 Family 6 Model 198 Stepping 2, GenuineIntel (24 logical cores)
+Device: CPU, torch.set_num_threads(8)
+CUDA: False, MPS: False
+
+tabm-course 0.1.0 (editable)
+tabm 0.0.3
+rtdl_num_embeddings 0.0.12
+torch 2.13.0+cpu
+scikit-learn 1.7.2
+numpy 2.3.5
+matplotlib 3.10.7
+threadpoolctl 3.6.0
+ruff 0.17.6
+pytest 9.2.0
+
+安装方式：python -m pip install -e ".[dev]"
+正式配置：configs/california.toml（归档时文件名为 default.toml）
